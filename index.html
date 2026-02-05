@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RFN Employee Training Course</title>
+  <meta name="color-scheme" content="light dark" />
+
+  <style>
+    :root{
+      --bg0:#070A12;
+      --bg1:#0B1022;
+      --card:#0D1328CC;
+      --cardSolid:#0D1328;
+      --stroke:#24304A;
+      --stroke2:#2E3A57;
+      --text:#EAF0FF;
+      --muted:#B8C3E6;
+      --muted2:#93A0C9;
+      --accent:#6EA8FF;
+      --accent2:#7CF0C5;
+      --shadow:0 18px 55px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg0:#F6F8FF;
+        --bg1:#EEF2FF;
+        --card:#FFFFFFE6;
+        --cardSolid:#FFFFFF;
+        --stroke:#D8DEEF;
+        --stroke2:#C8D0EA;
+        --text:#101828;
+        --muted:#344054;
+        --muted2:#475467;
+        --accent:#2563EB;
+        --accent2:#0EA5A4;
+        --shadow:0 18px 55px rgba(16,24,40,.12);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, var(--bg1), var(--bg0));
+      overflow-x:hidden;
+    }
+
+    .bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .grid{
+      position:absolute;
+      inset:-20%;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:44px 44px;
+      transform:rotate(8deg);
+      opacity:.35;
+    }
+
+    .glow{
+      position:absolute;
+      width:680px;
+      height:680px;
+      border-radius:999px;
+      filter:blur(55px);
+      opacity:.35;
+    }
+
+    .glow.a{
+      left:-180px;
+      top:-220px;
+      background:radial-gradient(circle at 30% 30%, var(--accent), transparent 60%);
+    }
+
+    .glow.b{
+      right:-220px;
+      bottom:-240px;
+      background:radial-gradient(circle at 40% 40%, var(--accent2), transparent 60%);
+    }
+
+    .shell{
+      max-width:980px;
+      margin:0 auto;
+      padding:32px 18px 56px;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:22px;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .mark{
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      background:
+        linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:var(--shadow);
+    }
+
+    .title{
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+
+    .subtitle{
+      font-size:13px;
+      color:var(--muted2);
+      margin-top:2px;
+    }
+
+    .status{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--cardSolid);
+      border:1px solid var(--stroke);
+      font-size:12px;
+    }
+
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--accent);
+    }
+
+    .ghost{
+      background:none;
+      border:1px solid var(--stroke);
+      color:var(--muted);
+      border-radius:10px;
+      padding:8px 12px;
+      cursor:pointer;
+    }
+
+    .card{
+      background:var(--card);
+      backdrop-filter:blur(8px);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:26px;
+    }
+
+    .kicker{
+      font-size:12px;
+      color:var(--accent);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      margin-bottom:6px;
+    }
+
+    .h1{
+      font-size:26px;
+      margin:0 0 10px 0;
+    }
+
+    .lead{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+      margin-bottom:18px;
+    }
+
+    .divider{
+      height:1px;
+      background:var(--stroke2);
+      margin:20px 0;
+    }
+
+    .content{
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:22px;
+      gap:12px;
+    }
+
+    .btn{
+      border-radius:12px;
+      padding:12px 18px;
+      font-size:14px;
+      cursor:pointer;
+      border:1px solid var(--stroke);
+      background:var(--cardSolid);
+      color:var(--text);
+    }
+
+    .btn.primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      border:none;
+      color:#fff;
+    }
+
+    .btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    .center{
+      font-size:12px;
+      color:var(--muted2);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .foot{
+      display:flex;
+      justify-content:space-between;
+      margin-top:18px;
+      font-size:12px;
+      color:var(--muted2);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+  </div>
+
+  <main class="shell" role="main">
+    <header class="top">
+      <div class="brand">
+        <div class="mark"></div>
+        <div>
+          <div class="title">Robloxian Franchise Network</div>
+          <div class="subtitle">Employee Training Course</div>
+        </div>
+      </div>
+
+      <div class="status">
+        <div class="pill">
+          <div class="dot"></div>
+          <span id="progressText">Loading training…</span>
+        </div>
+        <button class="ghost" id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="kicker" id="kicker"></div>
+      <h1 class="h1" id="heading"></h1>
+      <p class="lead" id="lead"></p>
+
+      <div class="divider"></div>
+
+      <div class="content" id="content"></div>
+
+      <div class="divider"></div>
+
+      <footer class="nav">
+        <button class="btn" id="prevBtn">Previous</button>
+        <div class="center" id="hint"></div>
+        <button class="btn primary" id="nextBtn">Next</button>
+      </footer>
+
+      <div class="hidden" id="endcap">
+        <div class="divider"></div>
+        <div class="nav">
+          <div>
+            <strong>Training complete.</strong><br>
+            Proceed to the Employee Training and Testing Portal.
+          </div>
+          <a class="btn primary" id="portalBtn" href="#" target="_blank">Go to Testing Portal</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="foot">
+      <div>Internal RFN training material. Distribution restricted.</div>
+      <div id="saveState">Progress saved.</div>
+    </section>
+  </main>
+
+<!-- =========================
+PART 2 — index.html (Course Data + Navigation + Progress Persistence)
+Paste this ENTIRE block directly above:
+  <!-- Course logic and content will be added in Part 2 -->
+(meaning: paste it right before the closing </body> tag, replacing that comment)
+========================= -->
+
+<script>
+/* =========================
+   RFN Training Course — Core Engine (Single-File)
+   - Option B: Single page, section-by-section rendering
+   - Navigation: Previous / Next only
+   - Progress saved in localStorage
+   - Completion reveals Testing Portal button
+========================= */
+
+/* =========================
+   CONFIG (EDIT THESE)
+========================= */
+const TESTING_PORTAL_URL = "PASTE_TESTING_PORTAL_URL_HERE"; // <-- REQUIRED
+const STORAGE_KEY = "RFN_TRAINING_PROGRESS_V1";
+
+/* =========================
+   COURSE CONTENT
+   Notes:
+   - All section content is plain HTML strings.
+   - Keep content authoritative and audit-friendly.
+   - You can add unlimited sections; Part 3 will append more.
+========================= */
+const COURSE = [
+  {
+    kicker: "Orientation",
+    title: "Welcome to RFN",
+    lead:
+      "This training establishes baseline expectations for all RFN employees. RFN operates as a professional corporate oversight organization. Standards are not optional and are enforced through documentation, systems, and accountable leadership.",
+    html: `
+      <p>RFN exists to ensure franchises operate with structure, accountability, professionalism, and sustainability. RFN is not a casual community, and internal operations are designed to withstand review, oversight, and long-term growth.</p>
+      <p>As an RFN employee, you are responsible for protecting the integrity of RFN systems and enforcing standards through documented processes. Personal preference does not override policy, and memory does not override records.</p>
+      <p>By continuing, you are acknowledging that RFN procedures are designed to be consistent, enforceable, and auditable.</p>
+      <ul>
+        <li>Structure over chaos</li>
+        <li>Accountability over favoritism</li>
+        <li>Documentation over memory</li>
+        <li>Systems over individuals</li>
+        <li>Long-term sustainability over short-term hype</li>
+      </ul>
+    `,
+    hint: "Use Next to proceed. Your progress is saved automatically."
+  },
+
+  {
+    kicker: "Authority Model",
+    title: "Leadership, Governance, and Accountability",
+    lead:
+      "RFN operates under a defined authority structure. Decisions, approvals, and enforcement actions follow documented leadership responsibilities.",
+    html: `
+      <p>RFN is governed through an executive hierarchy. Leadership roles carry real authority and real accountability. Titles are not symbolic.</p>
+      <p>Executive_Eagle (Christopher Shelley) is the Founder, Owner, and final authority of RFN. Where conflicts occur, final direction and executive authority defer to Ownership.</p>
+      <p>Employees are expected to:</p>
+      <ul>
+        <li>follow documented processes rather than improvising</li>
+        <li>escalate issues through the proper channel when required</li>
+        <li>avoid favoritism, exceptions, or undocumented “special handling”</li>
+        <li>maintain professional standards in all internal records and communications</li>
+      </ul>
+      <p>RFN is designed to prevent instability by ensuring decisions can be reviewed, repeated, and audited.</p>
+    `,
+    hint: "If you are unsure, default to policy and documentation."
+  },
+
+  {
+    kicker: "Documentation Standard",
+    title: "Documentation Is a Requirement",
+    lead:
+      "RFN standards are enforced through records. Documentation protects RFN, protects leadership, and prevents inconsistent enforcement.",
+    html: `
+      <p>RFN prioritizes documentation over memory. If an action is not recorded, it cannot be reliably reviewed, enforced, or defended later. This creates risk for RFN and instability for franchises.</p>
+      <p>Documentation is required for:</p>
+      <ul>
+        <li>approvals, denials, and exceptions</li>
+        <li>disciplinary actions and corrective actions</li>
+        <li>audit findings and remediation plans</li>
+        <li>staff role changes and access changes</li>
+        <li>franchise governance decisions and directives</li>
+      </ul>
+      <p>Any employee who repeatedly fails to document decisions or actions may be treated as a governance risk.</p>
+    `,
+    hint: "Professional standard: decisions must be traceable."
+  },
+
+  {
+    kicker: "Audit Training",
+    title: "What an Audit Is",
+    lead:
+      "Audits are a formal oversight tool used to verify that RFN standards are being met through evidence-based review.",
+    html: `
+      <p>An audit is a formal, structured evaluation conducted by RFN Corporate, Internal Affairs, or Executive Leadership to determine whether a franchise or operation is meeting RFN’s documented standards for professionalism, integrity, stability, and accountability. Audits are evidence-based reviews that replace assumptions with documented findings.</p>
+      <p>Audits exist to:</p>
+      <ul>
+        <li>verify compliance with RFN authority, agreements, and policies</li>
+        <li>measure leadership effectiveness and operational integrity</li>
+        <li>identify deficiencies, risks, or patterns of failure</li>
+        <li>require corrective action where standards are not met</li>
+        <li>create an objective, archived record for long-term oversight</li>
+      </ul>
+      <p>Audits are corrective, developmental, and preventative in nature, but may become disciplinary when failures are repeated, ignored, or severe.</p>
+    `,
+    hint: "Audits are oversight. They are not optional and are not personal."
+  }
+];
+
+/* =========================
+   DOM HOOKS
+========================= */
+const elProgressText = document.getElementById("progressText");
+const elKicker = document.getElementById("kicker");
+const elHeading = document.getElementById("heading");
+const elLead = document.getElementById("lead");
+const elContent = document.getElementById("content");
+const elHint = document.getElementById("hint");
+const elPrev = document.getElementById("prevBtn");
+const elNext = document.getElementById("nextBtn");
+const elReset = document.getElementById("resetBtn");
+const elEndcap = document.getElementById("endcap");
+const elPortal = document.getElementById("portalBtn");
+const elSaveState = document.getElementById("saveState");
+
+/* =========================
+   STATE
+========================= */
+const State = {
+  index: 0,
+  completed: false
+};
+
+/* =========================
+   HELPERS
+========================= */
+function clamp(n, min, max){
+  return Math.max(min, Math.min(max, n));
+}
+
+function safeSetText(node, text){
+  if (!node) return;
+  node.textContent = String(text ?? "");
+}
+
+function setSaveState(text, isError){
+  if (!elSaveState) return;
+  elSaveState.textContent = text;
+  elSaveState.style.color = isError ? "var(--danger)" : "var(--muted2)";
+}
+
+function saveProgress(){
+  const payload = {
+    v: 1,
+    index: State.index,
+    completed: State.completed,
+    savedAt: Date.now()
+  };
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    setSaveState("Progress saved.");
+  }catch(e){
+    setSaveState("Progress could not be saved in this browser.", true);
+  }
+}
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.v !== 1) return;
+
+    State.index = clamp(Number(parsed.index || 0), 0, COURSE.length - 1);
+    State.completed = Boolean(parsed.completed);
+
+  }catch(e){
+    // Ignore parse errors; treat as no saved progress
+  }
+}
+
+function updatePortalLink(){
+  if (!elPortal) return;
+  elPortal.href = TESTING_PORTAL_URL || "#";
+  if (!TESTING_PORTAL_URL || TESTING_PORTAL_URL === "PASTE_TESTING_PORTAL_URL_HERE"){
+    elPortal.setAttribute("aria-disabled", "true");
+    elPortal.style.opacity = ".6";
+    elPortal.style.pointerEvents = "none";
+  }else{
+    elPortal.removeAttribute("aria-disabled");
+    elPortal.style.opacity = "1";
+    elPortal.style.pointerEvents = "auto";
+  }
+}
+
+function render(){
+  const total = COURSE.length;
+  const i = clamp(State.index, 0, total - 1);
+  const s = COURSE[i];
+
+  // Header progress
+  safeSetText(elProgressText, `Section ${i + 1} of ${total}`);
+
+  // Section content
+  safeSetText(elKicker, s.kicker);
+  safeSetText(elHeading, s.title);
+  safeSetText(elLead, s.lead);
+  elContent.innerHTML = s.html;
+  safeSetText(elHint, s.hint || "");
+
+  // Buttons
+  elPrev.disabled = (i === 0);
+  elNext.disabled = false;
+
+  // Endcap visibility
+  const last = (i === total - 1);
+  if (last){
+    // Mark completion when user arrives at final section
+    State.completed = true;
+    elEndcap.classList.remove("hidden");
+    updatePortalLink();
+    elNext.textContent = "Finish";
+  }else{
+    elEndcap.classList.add("hidden");
+    elNext.textContent = "Next";
+  }
+
+  // Persist
+  saveProgress();
+
+  // Scroll to top of card content for a clean page-turn feel
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goPrev(){
+  State.index = clamp(State.index - 1, 0, COURSE.length - 1);
+  render();
+}
+
+function goNext(){
+  // If on last section, do nothing except keep completion visible
+  if (State.index >= COURSE.length - 1){
+    render();
+    return;
+  }
+  State.index = clamp(State.index + 1, 0, COURSE.length - 1);
+  render();
+}
+
+function resetProgress(){
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+  }catch(e){}
+  State.index = 0;
+  State.completed = false;
+  setSaveState("Progress reset.");
+  render();
+}
+
+/* =========================
+   INIT
+========================= */
+(function init(){
+  updatePortalLink();
+  loadProgress();
+
+  // Bind events
+  elPrev.addEventListener("click", goPrev);
+  elNext.addEventListener("click", goNext);
+  elReset.addEventListener("click", resetProgress);
+
+  // Optional keyboard navigation (left/right arrows)
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") goPrev();
+    if (e.key === "ArrowRight") goNext();
+  });
+
+  render();
+})();
+</script>
+
+<!-- =========================
+END PART 2
+========================= -->
+
+  <!-- =========================
+PART 3 — index.html (Enhanced Styling + Additional Training Sections)
+You will paste TWO inserts:
+
+INSERT A (CSS):
+- Paste the <style> block below inside <head>, directly AFTER your existing <style> block.
+
+INSERT B (JS SECTIONS):
+- In the <script> from Part 2, find the line that ends the COURSE array:
+    ];
+- Paste the JS block below immediately AFTER that line and BEFORE:
+    /* =========================
+       DOM HOOKS
+========================= -->
+
+<!-- ============ INSERT A (CSS) ============ -->
+<style>
+  /* Content formatting: lists, callouts, small tables, checklists */
+  .content p{margin:0 0 12px 0;}
+  .content ul, .content ol{margin:10px 0 14px 18px;padding:0;}
+  .content li{margin:7px 0;color:var(--muted);}
+  .content a{color:var(--accent);text-decoration:none;}
+  .content a:hover{text-decoration:underline;}
+
+  .callout{
+    border:1px solid var(--stroke);
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border-radius:14px;
+    padding:14px 14px;
+    margin:14px 0;
+  }
+  .callout .label{
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted2);
+    margin-bottom:6px;
+  }
+  .callout .text{color:var(--text);font-size:14px;line-height:1.6;}
+  .callout.warn{
+    border-color:rgba(255,110,110,.45);
+  }
+
+  .miniTable{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    overflow:hidden;
+    border:1px solid var(--stroke);
+    border-radius:14px;
+    margin:14px 0;
+    background:var(--cardSolid);
+  }
+  .miniTable th, .miniTable td{
+    padding:12px 12px;
+    border-bottom:1px solid var(--stroke);
+    font-size:13px;
+    vertical-align:top;
+  }
+  .miniTable th{
+    color:var(--muted2);
+    font-weight:600;
+    text-align:left;
+    background:rgba(255,255,255,.04);
+  }
+  .miniTable tr:last-child td{border-bottom:none;}
+
+  .checklist{
+    list-style:none;
+    margin:12px 0 14px 0;
+    padding:0;
+  }
+  .checklist li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:10px 10px;
+    border:1px solid var(--stroke);
+    border-radius:14px;
+    background:rgba(255,255,255,.03);
+    margin:10px 0;
+  }
+  .check{
+    width:18px;height:18px;border-radius:6px;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    flex:0 0 auto;
+    margin-top:2px;
+  }
+  .checkText{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.55;
+  }
+</style>
+
+<!-- ============ INSERT B (JS SECTIONS) ============ -->
+<script>
+/* Append additional sections without editing the Part 2 array by hand */
+COURSE.push(
+  {
+    kicker: "Professional Standard",
+    title: "Professional Conduct and Communications",
+    lead:
+      "RFN employees operate under executive standards. Internal communication must be clear, documented, and free of casual framing that undermines authority or accountability.",
+    html: `
+      <p>Professional conduct is not a preference. It is a requirement tied to auditability, trust, and long-term stability. RFN communication should be written as if it could be reviewed later by executive leadership.</p>
+      <div class="callout">
+        <div class="label">Required standard</div>
+        <div class="text">Be precise. Be documented. Be consistent. Avoid informal exceptions, sarcasm, or relationship-based decision-making.</div>
+      </div>
+      <p>Employees are expected to:</p>
+      <ul>
+        <li>use clear written summaries when decisions are made</li>
+        <li>avoid slang, joking directives, or unclear approvals</li>
+        <li>separate personal opinions from RFN policy</li>
+        <li>keep sensitive matters within the correct channel</li>
+      </ul>
+    `,
+    hint: "Write as if your message could be audited later."
+  },
+
+  {
+    kicker: "Escalation",
+    title: "When to Escalate and Who to Notify",
+    lead:
+      "Escalation is a control. It prevents inconsistent enforcement and ensures issues are handled by the correct authority level.",
+    html: `
+      <p>If you are unsure, do not improvise. Default to documentation and escalation through the proper channel. Escalation protects RFN by ensuring decisions are made with appropriate authority, context, and accountability.</p>
+
+      <table class="miniTable" aria-label="Escalation Guidelines">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>Required action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Policy ambiguity or unclear precedent</td>
+            <td>Document what is known and escalate for guidance before acting.</td>
+          </tr>
+          <tr>
+            <td>Repeated noncompliance, avoidance, or manipulation</td>
+            <td>Escalate with evidence; treat as a governance risk.</td>
+          </tr>
+          <tr>
+            <td>High-impact decisions (access, discipline, franchise risk)</td>
+            <td>Escalate to appropriate leadership and ensure the record is complete.</td>
+          </tr>
+          <tr>
+            <td>Time-sensitive risk or active incident</td>
+            <td>Escalate immediately and document the timeline and actions taken.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <div class="label">Prohibited</div>
+        <div class="text">Do not “handle it quietly” to avoid documentation. Quiet handling creates risk and undermines enforceability.</div>
+      </div>
+    `,
+    hint: "Escalation is not weakness. It is governance."
+  },
+
+  {
+    kicker: "Confidentiality",
+    title: "Confidentiality and Information Control",
+    lead:
+      "RFN uses confidentiality to protect investigations, personnel stability, and enforcement integrity.",
+    html: `
+      <p>Confidentiality is an operational control. Certain information must be restricted to prevent interference, retaliation, rumor-based instability, or reputational harm.</p>
+      <p>You must restrict information when it involves:</p>
+      <ul>
+        <li>internal investigations or Internal Affairs case details</li>
+        <li>discipline, corrective actions, or personnel records</li>
+        <li>audit findings prior to official release</li>
+        <li>private identifiers, access credentials, or internal system links</li>
+      </ul>
+      <div class="callout">
+        <div class="label">Rule</div>
+        <div class="text">Only disclose information to the level required for the task, and only within the correct channel.</div>
+      </div>
+    `,
+    hint: "Information control protects enforcement integrity."
+  },
+
+  {
+    kicker: "Audit Training",
+    title: "Audit Authority, Scoring, and Outcomes",
+    lead:
+      "Audits can be announced or unannounced and are scored using defined rating criteria. Outcomes range from minor improvements to corrective action and potential suspension risk depending on performance.",
+    html: `
+      <p>Audits may be conducted by RFN Corporate, Internal Affairs, or Executive Leadership. They may be announced or unannounced depending on circumstances, prior history, or risk factors.</p>
+
+      <p>Audits use structured scoring to ensure consistent evaluation:</p>
+      <ul>
+        <li>Categories are scored on a defined scale where low scores indicate critical failure and high scores indicate exemplary performance.</li>
+        <li>Overall ratings determine the required level of correction, monitoring, or enforcement response.</li>
+      </ul>
+
+      <table class="miniTable" aria-label="Audit Outcome Bands">
+        <thead>
+          <tr>
+            <th>Overall Result</th>
+            <th>Operational meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Excellent standing</td>
+            <td>Model performance; maintain standard and document continuance.</td>
+          </tr>
+          <tr>
+            <td>Satisfactory standing</td>
+            <td>Minor improvements required; corrections documented and tracked.</td>
+          </tr>
+          <tr>
+            <td>Probationary standing</td>
+            <td>Corrective action required; oversight increases and timelines apply.</td>
+          </tr>
+          <tr>
+            <td>Unsatisfactory standing</td>
+            <td>At risk; may lead to suspension or termination if not corrected.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="label">Key point</div>
+        <div class="text">Audits are corrective, developmental, and preventative, but become disciplinary when failures are repeated or severe.</div>
+      </div>
+    `,
+    hint: "Audits are governance tools backed by records and outcomes."
+  },
+
+  {
+    kicker: "Operational Expectations",
+    title: "Baseline Expectations for All Employees",
+    lead:
+      "RFN employees are expected to protect system integrity, enforce standards consistently, and produce audit-ready documentation.",
+    html: `
+      <ul class="checklist" aria-label="Baseline Expectations">
+        <li><span class="check" aria-hidden="true"></span><div class="checkText">Follow documented procedure before improvising. If unclear, escalate.</div></li>
+        <li><span class="check" aria-hidden="true"></span><div class="checkText">Maintain complete records for decisions, enforcement actions, and approvals.</div></li>
+        <li><span class="check" aria-hidden="true"></span><div class="checkText">Avoid favoritism, exceptions, or relationship-based handling.</div></li>
+        <li><span class="check" aria-hidden="true"></span><div class="checkText">Protect confidential information and restrict disclosure to need-to-know.</div></li>
+        <li><span class="check" aria-hidden="true"></span><div class="checkText">Treat repeated failures or avoidance as governance risks requiring correction.</div></li>
+      </ul>
+      <div class="callout warn">
+        <div class="label">Governance risk</div>
+        <div class="text">Repeated undocumented decisions, inconsistent enforcement, or unauthorized changes may result in corrective action.</div>
+      </div>
+    `,
+    hint: "Consistency and documentation are the standard."
+  },
+
+  {
+    kicker: "Completion",
+    title: "Final Acknowledgment",
+    lead:
+      "You are expected to apply these standards consistently. Proceed to the testing portal to complete the entrance exam.",
+    html: `
+      <p>RFN operates for longevity. Your role is to uphold standards that remain enforceable under oversight and long-term review.</p>
+      <p>Before you proceed to the entrance exam, confirm internally that you understand the following:</p>
+      <ul>
+        <li>RFN standards are enforced through documented processes.</li>
+        <li>Policy overrides personal preference and informal exceptions.</li>
+        <li>Escalation is required when authority or policy is unclear.</li>
+        <li>Audits and investigations exist to protect stability and accountability.</li>
+      </ul>
+      <div class="callout">
+        <div class="label">Next step</div>
+        <div class="text">Select Next to finalize this course and proceed to the Employee Training and Testing Portal.</div>
+      </div>
+    `,
+    hint: "Select Next to reveal the portal button."
+  }
+);
+</script>
+
+<!-- =========================
+END PART 3
+========================= -->
+
+  <!-- =========================
+PART 4 — index.html (Section Acknowledgment Gate + Linear Unlock + Portal Button Control)
+This part upgrades the course so users:
+- can only progress linearly (no skipping ahead within the UI)
+- must acknowledge each section before Next unlocks
+- only see/enable the Testing Portal button after completing the final section acknowledgment
+
+HOW TO APPLY PART 4
+1) Find the <script> block you pasted in Part 2 (the one that defines TESTING_PORTAL_URL, STORAGE_KEY, COURSE, etc.).
+2) Inside that SAME <script> block:
+   A) Replace your existing STORAGE_KEY line with the STORAGE_KEY line below (version bump).
+   B) Add the "LINEAR / ACK STATE" block below right after your "STATE" block.
+   C) Replace your existing saveProgress(), loadProgress(), render(), goNext(), resetProgress() with the upgraded versions below.
+No other edits required.
+========================= -->
+
+<script>
+/* ===== A) REPLACE THIS LINE (version bump) =====
+   Replace your existing STORAGE_KEY line with this:
+*/
+const STORAGE_KEY = "RFN_TRAINING_PROGRESS_V2";
+
+/* ===== B) ADD THIS BLOCK right after your STATE block ===== */
+State.maxUnlocked = 0;          // Highest section index unlocked through linear progression
+State.ack = {};                 // Per-section acknowledgments: { [index]: true }
+
+/* ===== C) REPLACE THESE FUNCTIONS with the upgraded versions ===== */
+
+function saveProgress(){
+  const payload = {
+    v: 2,
+    index: State.index,
+    completed: State.completed,
+    maxUnlocked: State.maxUnlocked,
+    ack: State.ack,
+    savedAt: Date.now()
+  };
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    setSaveState("Progress saved.");
+  }catch(e){
+    setSaveState("Progress could not be saved in this browser.", true);
+  }
+}
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.v !== 2) return;
+
+    const idx = clamp(Number(parsed.index || 0), 0, COURSE.length - 1);
+    const mu  = clamp(Number(parsed.maxUnlocked || 0), 0, COURSE.length - 1);
+
+    // Enforce linear rule on load:
+    // index cannot exceed maxUnlocked (prevents “skipping” via storage edits)
+    State.maxUnlocked = mu;
+    State.index = clamp(idx, 0, State.maxUnlocked);
+
+    State.completed = Boolean(parsed.completed);
+    State.ack = (parsed.ack && typeof parsed.ack === "object") ? parsed.ack : {};
+
+  }catch(e){
+    // Ignore parse errors; treat as no saved progress
+  }
+}
+
+function render(){
+  const total = COURSE.length;
+
+  // Enforce linear bounds in UI: current index cannot exceed maxUnlocked
+  State.index = clamp(State.index, 0, clamp(State.maxUnlocked, 0, total - 1));
+
+  const i = State.index;
+  const s = COURSE[i];
+
+  // Header progress
+  safeSetText(elProgressText, `Section ${i + 1} of ${total}`);
+
+  // Section content
+  safeSetText(elKicker, s.kicker);
+  safeSetText(elHeading, s.title);
+  safeSetText(elLead, s.lead);
+
+  // Build content with a required acknowledgment gate
+  const ackChecked = Boolean(State.ack[i]);
+
+  elContent.innerHTML = `
+    ${s.html}
+    <div class="callout" style="margin-top:18px;">
+      <div class="label">Required acknowledgment</div>
+      <div class="text">
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+          <input id="ackBox" type="checkbox" ${ackChecked ? "checked" : ""} style="margin-top:2px;transform:scale(1.05);" />
+          <span>I have reviewed and understand the requirements in this section.</span>
+        </label>
+      </div>
+    </div>
+  `;
+
+  safeSetText(elHint, s.hint || "");
+
+  // Buttons
+  elPrev.disabled = (i === 0);
+
+  // Next is disabled until acknowledgment is checked
+  elNext.disabled = !ackChecked;
+
+  // Endcap handling
+  const last = (i === total - 1);
+  if (last){
+    // Only mark completed if final section is acknowledged
+    State.completed = ackChecked;
+
+    elEndcap.classList.remove("hidden");
+    updatePortalLink();
+
+    // Disable portal button until:
+    // - final section acknowledged
+    // - testing portal URL is set correctly
+    const portalReady =
+      ackChecked &&
+      TESTING_PORTAL_URL &&
+      TESTING_PORTAL_URL !== "PASTE_TESTING_PORTAL_URL_HERE";
+
+    if (!portalReady){
+      elPortal.style.opacity = ".6";
+      elPortal.style.pointerEvents = "none";
+    }else{
+      elPortal.style.opacity = "1";
+      elPortal.style.pointerEvents = "auto";
+    }
+
+    elNext.textContent = "Finish";
+  }else{
+    elEndcap.classList.add("hidden");
+    elNext.textContent = "Next";
+    State.completed = false;
+  }
+
+  // Bind acknowledgment checkbox
+  const ackBox = document.getElementById("ackBox");
+  if (ackBox){
+    ackBox.addEventListener("change", () => {
+      State.ack[i] = !!ackBox.checked;
+
+      // Update Next button immediately
+      elNext.disabled = !State.ack[i];
+
+      // If final section, also update completion + portal readiness
+      if (i === total - 1){
+        State.completed = !!State.ack[i];
+        render();
+        return;
+      }
+
+      saveProgress();
+    });
+  }
+
+  // Persist
+  saveProgress();
+
+  // Clean page-turn feel
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goNext(){
+  // Must acknowledge current section to proceed
+  if (!State.ack[State.index]) return;
+
+  // If on last section: do nothing besides rerender
+  if (State.index >= COURSE.length - 1){
+    render();
+    return;
+  }
+
+  // Linear unlock: moving forward unlocks the next section
+  const nextIndex = clamp(State.index + 1, 0, COURSE.length - 1);
+
+  // Update unlock boundary
+  State.maxUnlocked = Math.max(State.maxUnlocked, nextIndex);
+
+  // Move
+  State.index = nextIndex;
+  render();
+}
+
+function resetProgress(){
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+  }catch(e){}
+
+  State.index = 0;
+  State.completed = false;
+  State.maxUnlocked = 0;
+  State.ack = {};
+
+  setSaveState("Progress reset.");
+  render();
+}
+
+/* NOTE:
+   If you previously bound keyboard navigation in init(), it will still work.
+   Since goNext() now requires acknowledgment, ArrowRight will not skip ahead.
+*/
+</script>
+
+<!-- =========================
+END PART 4
+========================= -->
+
+</body>
+</html>
+
